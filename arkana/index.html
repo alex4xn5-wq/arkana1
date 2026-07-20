@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Arkana Cosmetics | Resalta tu belleza con maquillaje profesional</title>
+  <meta name="description" content="Descubre Arkana, la marca líder en cosméticos y maquillaje profesional. Encuentra las mejores bases, labiales, paletas de sombras y tutoriales de belleza en línea.">
+  <meta name="keywords" content="maquillaje, cosmeticos, belleza, labial mate, base liquida, brochas profesionales, tutoriales de maquillaje, Arkana">
+  <meta name="author" content="Arkana">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.arkana-beauty.com/">
+  <meta property="og:title" content="Arkana Cosmetics | Resalta tu belleza con maquillaje profesional">
+  <meta property="og:description" content="Compra los mejores productos de maquillaje y aprende técnicas profesionales con nuestros tutoriales interactivos. ¡20% de descuento en tu primera compra!">
+  <meta property="og:image" content="assets/hero_model.jpg">
+  
+  <!-- Twitter Meta Tags -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Arkana Cosmetics">
+  <meta property="twitter:description" content="Productos de maquillaje premium y cursos de belleza en Arkana.">
+  <meta property="twitter:image" content="assets/hero_model.jpg">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom CSS stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- FIXED NAVIGATION BAR -->
+  <header id="main-header">
+    <div class="container">
+      <a href="#inicio" class="logo" id="logo-link">ARKANA<span>.</span></a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <ul>
+          <li><a href="#inicio" class="nav-link" id="nav-link-inicio">Inicio</a></li>
+          <li><a href="#sobre-nosotros" class="nav-link" id="nav-link-nosotros">Sobre nosotros</a></li>
+          <li><a href="#productos" class="nav-link" id="nav-link-productos">Productos</a></li>
+          <li><a href="#aprende" class="nav-link" id="nav-link-aprende">Tutoriales</a></li>
+          <li><a href="#contacto" class="nav-link" id="nav-link-contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="search-btn" title="Buscar productos" aria-label="Buscar productos">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="nav-action-btn" id="cart-btn" title="Ver carrito de compras" aria-label="Ver carrito de compras">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cart-count" style="display: none;">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Menú móvil" title="Menú">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH MODAL (OVERLAY) -->
+  <div class="search-modal-overlay" id="search-overlay">
+    <div class="search-modal">
+      <div class="search-container">
+        <button class="search-close-btn" id="search-close" aria-label="Cerrar búsqueda">&times;</button>
+        <div class="search-input-wrapper">
+          <i class="fas fa-search search-icon-large"></i>
+          <input type="text" class="search-input" id="search-input" placeholder="Buscar productos (ej. base, labial, corrector)..." autocomplete="off">
+        </div>
+        <div class="search-results" id="search-results">
+          <!-- Live results populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART SLIDE-OUT DRAWER -->
+  <div class="cart-drawer-overlay" id="cart-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-header-title">Tu Carrito</h3>
+        <button class="cart-close-btn" id="cart-close" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      
+      <div class="cart-items" id="cart-items">
+        <!-- Rendered items populated by JS -->
+      </div>
+      
+      <div class="cart-footer">
+        <div class="cart-summary-line">
+          <span>Subtotal</span>
+          <span class="cart-summary-total" id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>Envío</span>
+          <span style="font-weight: 600; color: #2ecc71;">Gratis</span>
+        </div>
+        <div class="cart-summary-line" style="border-top: 1px dashed var(--gray-medium); padding-top: 15px; margin-top: 15px;">
+          <span style="font-weight: 700; font-size: 1.1rem;">Total</span>
+          <span class="cart-summary-total" id="cart-total" style="font-size: 1.3rem;">$0.00</span>
+        </div>
+        <button class="btn btn-primary cart-checkout-btn" id="checkout-btn">Finalizar Compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. HERO SECTION (INICIO) -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content reveal">
+        <span class="hero-subtitle">Alta Cosmética</span>
+        <h1 class="hero-title">Resalta tu belleza con <span>Arkana</span></h1>
+        <p class="hero-desc">Aprende técnicas profesionales, descubre productos de alta calidad diseñados para cuidar tu piel y experimenta el verdadero arte del maquillaje.</p>
+        <div class="hero-btns">
+          <a href="#productos" class="btn btn-primary" id="hero-cta-buy">Comprar ahora</a>
+          <a href="#sobre-nosotros" class="btn btn-secondary" id="hero-cta-more">Conócenos</a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper reveal-right delay-2">
+        <div class="hero-image-frame">
+          <img src="assets/hero_model.jpg" alt="Modelo profesional con maquillaje Arkana en tonos pastel y dorado" id="hero-model-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT US SECTION (SOBRE NOSOTROS) -->
+  <section class="about section" id="sobre-nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images reveal-left">
+          <div class="about-img-large">
+            <img src="assets/hero_model.jpg" alt="Belleza natural Arkana" style="filter: brightness(0.9) contrast(1.05);">
+          </div>
+          <div class="about-img-small">
+            <img src="assets/base_liquida.jpg" alt="Textura de cosméticos Arkana">
+          </div>
+        </div>
+        
+        <div class="about-content reveal-right delay-2">
+          <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+            <span class="section-subtitle">Nuestra Filosofía</span>
+            <h2 class="section-title" style="display: block; padding-bottom: 15px;">Belleza Consciente</h2>
+          </div>
+          <p class="about-content-text">
+            En <strong>Arkana</strong> creemos que el maquillaje es más que un producto: es una herramienta de empoderamiento y expresión. Nos dedicamos a diseñar cosméticos premium y a enseñar técnicas profesionales para que descubras y resaltes tu propia belleza.
+          </p>
+          <p class="about-content-text">
+            Nuestra colección está formulada con ingredientes nutritivos de alta calidad, garantizando adaptabilidad y cuidado excelente para todo tipo de pieles, 100% libre de crueldad animal.
+          </p>
+          
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon" id="feat-icon-education">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div>
+                <h4 class="about-feature-title">Educación Integrada</h4>
+                <p class="about-feature-desc">Te enseñamos a aplicar cada producto con tutoriales dinámicos paso a paso.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon" id="feat-icon-quality">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div>
+                <h4 class="about-feature-title">Ingredientes Premium</h4>
+                <p class="about-feature-desc">Fórmulas hipoalergénicas, veganas y enriquecidas con vitaminas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED PRODUCTS (PRODUCTOS DESTACADOS) -->
+  <section class="products section section-bg-pink" id="productos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Colección Exclusiva</span>
+        <h2 class="section-title">Productos Destacados</h2>
+      </div>
+      
+      <div class="products-grid">
+        <!-- Product 1: Base Líquida -->
+        <div class="product-card reveal delay-1" id="prod-card-1">
+          <span class="product-badge">Top Ventas</span>
+          <div class="product-image-container">
+            <img src="assets/base_liquida.jpg" alt="Base Líquida Perfect Skin" id="prod-img-1">
+            <div class="product-wishlist-btn" aria-label="Guardar en favoritos" title="Favoritos"><i class="far fa-heart"></i></div>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Rostro</span>
+            <h3 class="product-title">Base Líquida Perfect Skin</h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+              <span>(124)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$3.99</span>
+              <button class="product-add-btn" id="prod-add-1" onclick="addToCart(1)">
+                <i class="fas fa-shopping-cart"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Labial Mate -->
+        <div class="product-card reveal delay-2" id="prod-card-2">
+          <span class="product-badge">Nuevo</span>
+          <div class="product-image-container">
+            <img src="assets/labial_mate.jpg" alt="Labial Mate Velvet Touch" id="prod-img-2">
+            <div class="product-wishlist-btn" aria-label="Guardar en favoritos" title="Favoritos"><i class="far fa-heart"></i></div>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Labios</span>
+            <h3 class="product-title">Labial Mate Velvet Touch</h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span>(98)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$2.49</span>
+              <button class="product-add-btn" id="prod-add-2" onclick="addToCart(2)">
+                <i class="fas fa-shopping-cart"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Paleta de Sombras -->
+        <div class="product-card reveal delay-3" id="prod-card-3">
+          <span class="product-badge">Favorito</span>
+          <div class="product-image-container">
+            <img src="assets/paleta_sombras.jpg" alt="Paleta de Sombras Eternal Glow" id="prod-img-3">
+            <div class="product-wishlist-btn" aria-label="Guardar en favoritos" title="Favoritos"><i class="far fa-heart"></i></div>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Ojos</span>
+            <h3 class="product-title">Paleta de Sombras Eternal Glow</h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span>(215)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$3.89</span>
+              <button class="product-add-btn" id="prod-add-3" onclick="addToCart(3)">
+                <i class="fas fa-shopping-cart"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4: Rubor -->
+        <div class="product-card reveal delay-1" id="prod-card-4">
+          <div class="product-image-container">
+            <img src="assets/rubor.jpg" alt="Rubor Silk Blush compact" id="prod-img-4">
+            <div class="product-wishlist-btn" aria-label="Guardar en favoritos" title="Favoritos"><i class="far fa-heart"></i></div>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Rostro</span>
+            <h3 class="product-title">Rubor Silk Blush compact</h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+              <span>(87)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$1.99</span>
+              <button class="product-add-btn" id="prod-add-4" onclick="addToCart(4)">
+                <i class="fas fa-shopping-cart"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5: Corrector -->
+        <div class="product-card reveal delay-2" id="prod-card-5">
+          <div class="product-image-container">
+            <img src="assets/corrector.jpg" alt="Corrector Líquido Radiant Cover" id="prod-img-5">
+            <div class="product-wishlist-btn" aria-label="Guardar en favoritos" title="Favoritos"><i class="far fa-heart"></i></div>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Rostro</span>
+            <h3 class="product-title">Corrector Líquido Radiant Cover</h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+              <span>(64)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$1.49</span>
+              <button class="product-add-btn" id="prod-add-5" onclick="addToCart(5)">
+                <i class="fas fa-shopping-cart"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6: Brochas Profesionales -->
+        <div class="product-card reveal delay-3" id="prod-card-6">
+          <span class="product-badge">Profesional</span>
+          <div class="product-image-container">
+            <img src="assets/brochas.jpg" alt="Set de Brochas Golden Master" id="prod-img-6">
+            <div class="product-wishlist-btn" aria-label="Guardar en favoritos" title="Favoritos"><i class="far fa-heart"></i></div>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Accesorios</span>
+            <h3 class="product-title">Set de Brochas Golden Master</h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span>(152)</span>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$3.50</span>
+              <button class="product-add-btn" id="prod-add-6" onclick="addToCart(6)">
+                <i class="fas fa-shopping-cart"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LEARN MAKEUP SECTION (APRENDE MAQUILLAJE) -->
+  <section class="learn section" id="aprende">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Consejos de Expertas</span>
+        <h2 class="section-title">Aprende Maquillaje con Nosotros</h2>
+      </div>
+      
+      <div class="learn-grid">
+        <!-- Tutorial 1 -->
+        <div class="tutorial-card reveal delay-1" id="tuto-card-1">
+          <div class="tutorial-image-container">
+            <img src="assets/hero_model.jpg" alt="Tutorial Maquillaje para Principiantes" style="object-position: center top;">
+            <span class="tutorial-badge">Básico</span>
+          </div>
+          <div class="tutorial-info">
+            <span class="tutorial-date">10 de Julio, 2026</span>
+            <h3 class="tutorial-title">Guía de Maquillaje para Principiantes</h3>
+            <p class="tutorial-desc">Aprende la secuencia correcta para aplicar productos de manera natural y sin esfuerzo.</p>
+            <a href="#aprende" class="tutorial-link" id="tuto-link-1">Leer más <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Tutorial 2 -->
+        <div class="tutorial-card reveal delay-2" id="tuto-card-2">
+          <div class="tutorial-image-container">
+            <img src="assets/base_liquida.jpg" alt="Tutorial Cuidado de la piel">
+            <span class="tutorial-badge">Skincare</span>
+          </div>
+          <div class="tutorial-info">
+            <span class="tutorial-date">05 de Julio, 2026</span>
+            <h3 class="tutorial-title">Cuidado de la piel antes del maquillaje</h3>
+            <p class="tutorial-desc">El secreto de un acabado profesional está en la preparación. Hidratación y limpieza clave.</p>
+            <a href="#aprende" class="tutorial-link" id="tuto-link-2">Leer más <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Tutorial 3 -->
+        <div class="tutorial-card reveal delay-3" id="tuto-card-3">
+          <div class="tutorial-image-container">
+            <img src="assets/paleta_sombras.jpg" alt="Tendencias de maquillaje">
+            <span class="tutorial-badge">Tendencias</span>
+          </div>
+          <div class="tutorial-info">
+            <span class="tutorial-date">28 de Junio, 2026</span>
+            <h3 class="tutorial-title">Últimas Tendencias de Maquillaje</h3>
+            <p class="tutorial-desc">Tonos bronceados, cejas orgánicas y labios jugosos dominan esta nueva temporada de belleza.</p>
+            <a href="#aprende" class="tutorial-link" id="tuto-link-3">Leer más <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Tutorial 4 -->
+        <div class="tutorial-card reveal delay-4" id="tuto-card-4">
+          <div class="tutorial-image-container">
+            <img src="assets/matte_lipstick.jpg" alt="Maquillaje de larga duración">
+            <span class="tutorial-badge">Tips Pro</span>
+          </div>
+          <div class="tutorial-info">
+            <span class="tutorial-date">18 de Junio, 2026</span>
+            <h3 class="tutorial-title">Tips para un maquillaje duradero</h3>
+            <p class="tutorial-desc">¿Cómo lograr que tu look se mantenga intacto todo el día? Técnicas de sellado y fijación.</p>
+            <a href="#aprende" class="tutorial-link" id="tuto-link-4">Leer más <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROMOTION BANNER (PROMOCIONES) -->
+  <section class="promo-banner reveal" id="promociones">
+    <div class="container">
+      <div class="promo-grid">
+        <div class="promo-content">
+          <h2>¡20% de descuento en tu <span>primera compra</span>!</h2>
+          <p>Regístrate en nuestra lista exclusiva y recibe ofertas exclusivas, lanzamientos y consejos de maquillaje directamente en tu bandeja.</p>
+        </div>
+        <div class="promo-form-wrapper">
+          <span class="promo-form-title">Únete al Club Arkana</span>
+          <form class="promo-input-group" id="newsletter-form">
+            <input type="email" class="promo-input" placeholder="Tu correo electrónico" aria-label="Ingresa tu correo electrónico" required id="newsletter-email">
+            <button type="submit" class="promo-submit" id="newsletter-submit-btn">Registrarme</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIALS (TESTIMONIOS) -->
+  <section class="testimonials section" id="testimonios">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Clientes Felices</span>
+        <h2 class="section-title">Lo que dicen de nosotros</h2>
+      </div>
+      
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card reveal delay-1" id="testi-card-1">
+          <span class="testimonial-quote-icon">“</span>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"La base de maquillaje Perfect Skin realmente hace honor a su nombre. Se adapta perfecto a mi piel sensible, dura todo el día y tiene una cobertura impecable sin verse acartonada."</p>
+          <div class="testimonial-user">
+            <div class="testimonial-avatar">
+              <img src="assets/hero_model.jpg" alt="Avatar Sofía Martínez" style="object-position: top center; transform: scale(1.4);">
+            </div>
+            <div>
+              <span class="testimonial-name">Sofía Martínez</span>
+              <span class="testimonial-role">Cliente Verificada</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card reveal delay-2" id="testi-card-2">
+          <span class="testimonial-quote-icon">“</span>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Compré la paleta de sombras y las brochas profesionales. La pigmentación de las sombras es espectacular y las brochas son increíblemente suaves. Además, ¡los tutoriales son excelentes!"</p>
+          <div class="testimonial-user">
+            <div class="testimonial-avatar">
+              <img src="assets/paleta_sombras.jpg" alt="Avatar Valentina G.">
+            </div>
+            <div>
+              <span class="testimonial-name">Valentina Gómez</span>
+              <span class="testimonial-role">Makeup Amateur</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card reveal delay-3" id="testi-card-3">
+          <span class="testimonial-quote-icon">“</span>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Me encanta que la marca sea cruelty-free y que enseñe activamente a usar sus productos. La compra online fue muy rápida y mi pedido llegó hermoso y con un empaque muy fino."</p>
+          <div class="testimonial-user">
+            <div class="testimonial-avatar">
+              <img src="assets/labial_mate.jpg" alt="Avatar Camila R.">
+            </div>
+            <div>
+              <span class="testimonial-name">Camila Rodríguez</span>
+              <span class="testimonial-role">Cliente Verificada</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT SECTION (CONTACTO) -->
+  <section class="contact section" id="contacto">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info-col reveal-left">
+          <div class="section-header" style="text-align: left; margin-bottom: 25px;">
+            <span class="section-subtitle">Ponte en Contacto</span>
+            <h2 class="section-title" style="display: block; padding-bottom: 15px;">¿Tienes alguna pregunta?</h2>
+          </div>
+          <p class="contact-info-desc">Estamos listos para asesorarte. Puedes escribirnos a través de nuestras redes, WhatsApp o completar el formulario.</p>
+          
+          <div class="contact-methods">
+            <div class="contact-method-item">
+              <a href="https://wa.me/123456789" target="_blank" rel="noopener" class="contact-method-icon" aria-label="Chat de WhatsApp" id="contact-icon-wa">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <div>
+                <span class="contact-method-label">Escríbenos por WhatsApp</span>
+                <span class="contact-method-value">+54 9 11 1234-5678</span>
+              </div>
+            </div>
+            
+            <div class="contact-method-item">
+              <a href="mailto:hola@arkanacosmetics.com" class="contact-method-icon" aria-label="Enviar un email" id="contact-icon-email">
+                <i class="far fa-envelope"></i>
+              </a>
+              <div>
+                <span class="contact-method-label">Correo Electrónico</span>
+                <span class="contact-method-value">hola@arkanacosmetics.com</span>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="contact-info-col h3" style="font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; font-family: var(--font-body); font-weight: 700;">Síguenos en redes</h3>
+          <div class="social-links">
+            <a href="https://instagram.com/arkana" target="_blank" rel="noopener" class="social-link" aria-label="Instagram Arkana" id="social-instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com/arkana" target="_blank" rel="noopener" class="social-link" aria-label="Facebook Arkana" id="social-facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://tiktok.com/@arkana" target="_blank" rel="noopener" class="social-link" aria-label="TikTok Arkana" id="social-tiktok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        
+        <div class="contact-form-col reveal-right delay-2">
+          <form id="contact-form">
+            <div class="form-group-grid">
+              <div class="form-group">
+                <label for="name" class="form-label">Nombre</label>
+                <input type="text" id="name" class="form-control" placeholder="Tu nombre" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Correo Electrónico</label>
+                <input type="email" id="email" class="form-control" placeholder="tuemail@correo.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject" class="form-label">Asunto</label>
+              <input type="text" id="subject" class="form-control" placeholder="¿Cómo te ayudamos?" required>
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Mensaje</label>
+              <textarea id="message" class="form-control" placeholder="Escribe tu mensaje aquí..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-btn" id="contact-submit-btn">Enviar Mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PIE DE PÁGINA (FOOTER) -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#inicio" class="logo" id="footer-logo">ARKANA<span>.</span></a>
+          <p>Cosméticos elegantes de alta calidad creados para resaltar tu luz única. Aprende y compra hoy.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio" class="footer-link" id="footer-link-inicio">Inicio</a></li>
+            <li><a href="#sobre-nosotros" class="footer-link" id="footer-link-nosotros">Sobre Nosotros</a></li>
+            <li><a href="#productos" class="footer-link" id="footer-link-productos">Productos</a></li>
+            <li><a href="#aprende" class="footer-link" id="footer-link-aprende">Tutoriales</a></li>
+            <li><a href="#contacto" class="footer-link" id="footer-link-contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Soporte</h4>
+          <ul class="footer-links">
+            <li><a href="#contacto" class="footer-link" id="footer-link-faq">Preguntas Frecuentes</a></li>
+            <li><a href="#contacto" class="footer-link" id="footer-link-envios">Envíos y Cambios</a></li>
+            <li><a href="#contacto" class="footer-link" id="footer-link-cruelty">Certificado Cruelty Free</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Políticas</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio" class="footer-link" id="footer-link-privacy">Política de Privacidad</a></li>
+            <li><a href="#inicio" class="footer-link" id="footer-link-terms">Términos y Condiciones</a></li>
+            <li><a href="#inicio" class="footer-link" id="footer-link-cookies">Política de Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Arkana Cosmetics. Todos los derechos reservados. Diseñado para brillar.</p>
+        <div class="footer-legal">
+          <a href="#inicio" class="footer-link" style="font-size: 0.8rem;">Privacidad</a>
+          <a href="#inicio" class="footer-link" style="font-size: 0.8rem;">Condiciones</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Link script file -->
+  <script src="app.js"></script>
+</body>
+</html>
